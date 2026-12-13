@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-navy: #0B1935;
+  --color-brand-navy-dark: #071022;
+  --color-brand-red: #C8191E;
+  --color-brand-red-dark: #A51217;
+  --color-brand-green: #0E8A42;
+  --color-brand-whatsapp: #25D366;
+  --color-concrete-50: #F8F7F4;
+  --color-concrete-100: #F0EEE9;
+  --color-concrete-200: #E2DFD8;
+  --color-concrete-300: #CFCBC1;
+  --color-charcoal: #171B24;
+  --color-slate-body: #475162;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #171B24;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* Subtle architectural blueprint grid overlay for dark navy/charcoal sections */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle light architectural grid */
+.bg-concrete-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 25, 53, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 25, 53, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
