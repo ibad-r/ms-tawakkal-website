@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/quote",
   },
+  openGraph: {
+    title: "Request a Quotation | MS TAWAKKAL — Islamabad",
+    description:
+      "Request a quotation from MS TAWAKKAL for precast concrete blocks, kerbstones, tuff tiles, pavers, terrazzo tiles, chips tiles, and water channels.",
+    url: "/quote",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 export default function QuotePage() {

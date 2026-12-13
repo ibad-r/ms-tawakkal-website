@@ -21,6 +21,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/manufacturing",
   },
+  openGraph: {
+    title: "Manufacturing & Factory | MS TAWAKKAL",
+    description:
+      "Explore MS Tawakkal Kerbstone & Block Factory at Market Ratta Sha, GT Road, Margalla, Taxila.",
+    url: "/manufacturing",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 const FACTORY_GALLERY = [

@@ -23,6 +23,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/about",
   },
+  openGraph: {
+    title: "About MS TAWAKKAL | Concrete Products Manufacturer in Islamabad",
+    description:
+      "Learn about MS TAWAKKAL, a concrete products manufacturer and supplier operating from Faisal Hills, Islamabad and GT Road, Margalla, Taxila.",
+    url: "/about",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 export default function AboutPage() {

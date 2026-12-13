@@ -50,15 +50,23 @@ export async function generateMetadata({
       canonical: `/products/${product.slug}`,
     },
     openGraph: {
+      type: "website",
+      siteName: BUSINESS.name,
       title: product.seoTitle,
       description: product.seoDescription,
-      url: `${BUSINESS.siteUrl}/products/${product.slug}`,
+      url: `${BUSINESS.siteUrl.replace(/\/$/, "")}/products/${product.slug}`,
       images: [
         {
           url: product.primaryImage,
           alt: product.primaryImageAlt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.seoTitle,
+      description: product.seoDescription,
+      images: [product.primaryImage],
     },
   };
 }

@@ -103,19 +103,18 @@ export default function HomePage() {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
           <div className="max-w-3xl">
             {/* Accent Eyebrow */}
-            <div className="inline-flex items-center gap-3 mb-6">
+            <div className="inline-flex items-center gap-3 mb-5">
               <span className="h-[3px] w-10 bg-brand-red rounded-full" />
               <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-slate-200">
-                Concrete Products Manufacturer &amp; Supplier · Islamabad &amp;
-                Taxila
+                Building Strength. Delivering Quality.
               </span>
             </div>
 
             {/* H1 Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-              Building Strength.{" "}
-              <span className="text-white/90 block sm:inline">
-                Delivering Quality.
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-white">
+              MS TAWAKKAL{" "}
+              <span className="block mt-1.5 text-2xl sm:text-4xl lg:text-[40px] font-bold text-slate-200">
+                Concrete Products Manufacturer &amp; Supplier in Islamabad
               </span>
             </h1>
 

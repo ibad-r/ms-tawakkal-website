@@ -31,16 +31,23 @@ const mono = JetBrains_Mono({
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
+const siteUrl = BUSINESS.siteUrl.replace(/\/$/, "");
+const verifiedSameAs = BUSINESS.socialProfiles.filter((url) =>
+  /^https?:\/\//i.test(url.trim())
+);
+
 export const metadata: Metadata = {
-  metadataBase: new URL(BUSINESS.siteUrl),
+  metadataBase: new URL(siteUrl),
   title: {
     default:
-      "MS TAWAKKAL | Concrete Blocks, Kerbstones, Tuff Tiles & Pavers Supplier in Islamabad & Taxila",
+      "MS TAWAKKAL | Concrete Products Manufacturer & Supplier in Islamabad",
     template: "%s | MS TAWAKKAL",
   },
   description:
-    "MS TAWAKKAL is a concrete products manufacturer and supplier serving Islamabad, Faisal Hills, Taxila, Wah Cantt, and Rawalpindi. Hollow & solid concrete blocks, bricks, kerbstones, tuff tiles, pavers, terrazzo, chips tiles, and water channels.",
+    "MS TAWAKKAL is a concrete products manufacturer and supplier in Islamabad, Pakistan. We supply hollow and solid concrete blocks, concrete bricks, kerbstones, tuff tiles, concrete pavers, terrazzo tiles, chips tiles, and concrete water channels.",
   keywords: [
+    "MS TAWAKKAL",
+    "Concrete Products Manufacturer Islamabad",
     "Concrete Blocks Supplier Islamabad",
     "Hollow Concrete Blocks Islamabad",
     "Solid Concrete Blocks Supplier",
@@ -49,32 +56,45 @@ export const metadata: Metadata = {
     "Concrete Tuff Tiles Islamabad",
     "Concrete Pavers Supplier",
     "Terrazzo Tiles Supplier",
+    "Chips Tiles Islamabad",
     "Concrete Water Channels",
     "Precast Concrete Products Islamabad",
-    "MS TAWAKKAL",
   ],
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_PK",
-    url: BUSINESS.siteUrl,
+    url: siteUrl,
     siteName: BUSINESS.name,
-    title: "MS TAWAKKAL — Building Strength. Delivering Quality.",
+    title:
+      "MS TAWAKKAL | Concrete Products Manufacturer & Supplier in Islamabad",
     description: BUSINESS.shortDescription,
     images: [
       {
         url: BUSINESS.logos.light,
         width: 1200,
         height: 630,
-        alt: "MS TAWAKKAL — Concrete Products Manufacturer & Supplier",
+        alt: "MS TAWAKKAL — Concrete Products Manufacturer & Supplier in Islamabad",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MS TAWAKKAL — Concrete Products Manufacturer & Supplier",
+    title:
+      "MS TAWAKKAL | Concrete Products Manufacturer & Supplier in Islamabad",
     description: BUSINESS.shortDescription,
     images: [BUSINESS.logos.light],
   },
@@ -91,39 +111,90 @@ export const metadata: Metadata = {
     : {}),
 };
 
-const localBusinessJsonLd = {
+const structuredDataGraph = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: BUSINESS.name,
-  description: BUSINESS.shortDescription,
-  url: BUSINESS.siteUrl,
-  telephone: BUSINESS.phoneInternational,
-  image: `${BUSINESS.siteUrl}${BUSINESS.logos.light}`,
-  logo: `${BUSINESS.siteUrl}${BUSINESS.logos.square}`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: `${BUSINESS.office.addressLine1}, ${BUSINESS.office.addressLine2}`,
-    addressLocality: BUSINESS.office.city,
-    addressRegion: BUSINESS.office.region,
-    addressCountry: "PK",
-  },
-  department: {
-    "@type": "ManufacturingPlant",
-    name: BUSINESS.factory.name,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Market Ratta Sha, GT Road, Margalla",
-      addressLocality: BUSINESS.factory.city,
-      addressRegion: BUSINESS.factory.region,
-      addressCountry: "PK",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: BUSINESS.name,
+      url: siteUrl,
+      description: BUSINESS.shortDescription,
+      inLanguage: "en-PK",
+      publisher: {
+        "@id": `${siteUrl}/#organization`,
+      },
     },
-  },
-  areaServed: [
-    "Islamabad",
-    "Faisal Hills",
-    "Taxila",
-    "Wah Cantt",
-    "Rawalpindi",
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: BUSINESS.name,
+      legalName: BUSINESS.legalName,
+      url: siteUrl,
+      description: BUSINESS.shortDescription,
+      telephone: BUSINESS.phoneInternational,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteUrl}${BUSINESS.logos.square}`,
+      },
+      image: `${siteUrl}${BUSINESS.logos.light}`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${BUSINESS.office.addressLine1}, ${BUSINESS.office.addressLine2}`,
+        addressLocality: BUSINESS.office.city,
+        addressRegion: BUSINESS.office.region,
+        addressCountry: "PK",
+      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: BUSINESS.phoneInternational,
+          contactType: "sales",
+          areaServed: "PK",
+          availableLanguage: ["en", "ur"],
+        },
+      ],
+      ...(verifiedSameAs.length > 0 ? { sameAs: verifiedSameAs } : {}),
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#localbusiness`,
+      name: BUSINESS.name,
+      description: BUSINESS.shortDescription,
+      url: siteUrl,
+      telephone: BUSINESS.phoneInternational,
+      image: `${siteUrl}${BUSINESS.logos.light}`,
+      logo: `${siteUrl}${BUSINESS.logos.square}`,
+      parentOrganization: {
+        "@id": `${siteUrl}/#organization`,
+      },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: `${BUSINESS.office.addressLine1}, ${BUSINESS.office.addressLine2}`,
+        addressLocality: BUSINESS.office.city,
+        addressRegion: BUSINESS.office.region,
+        addressCountry: "PK",
+      },
+      department: {
+        "@type": "LocalBusiness",
+        name: BUSINESS.factory.name,
+        telephone: BUSINESS.phoneInternational,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Market Ratta Sha, GT Road, Margalla",
+          addressLocality: BUSINESS.factory.city,
+          addressRegion: BUSINESS.factory.region,
+          addressCountry: "PK",
+        },
+      },
+      areaServed: [
+        { "@type": "City", name: "Islamabad" },
+        { "@type": "Place", name: "Faisal Hills" },
+        { "@type": "City", name: "Taxila" },
+        { "@type": "City", name: "Wah Cantt" },
+        { "@type": "City", name: "Rawalpindi" },
+      ],
+    },
   ],
 };
 
@@ -141,7 +212,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessJsonLd),
+            __html: JSON.stringify(structuredDataGraph),
           }}
         />
       </head>

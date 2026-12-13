@@ -12,6 +12,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/products",
   },
+  openGraph: {
+    title:
+      "Concrete Products Catalogue | MS TAWAKKAL — Islamabad & Taxila",
+    description:
+      "Browse all 9 concrete products manufactured and supplied by MS TAWAKKAL in Islamabad, Taxila, Wah Cantt, and Rawalpindi.",
+    url: "/products",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 export default function ProductsPage() {

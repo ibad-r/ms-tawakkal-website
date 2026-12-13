@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/contact",
   },
+  openGraph: {
+    title: "Contact MS TAWAKKAL | Islamabad Office & Taxila Factory",
+    description:
+      "Contact MS TAWAKKAL at 0313 5233677. Islamabad office in Faisal Hills and manufacturing plant on GT Road, Margalla, Taxila.",
+    url: "/contact",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 export default function ContactPage() {

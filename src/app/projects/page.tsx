@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/projects",
   },
+  openGraph: {
+    title: "Projects & Applications | MS TAWAKKAL",
+    description:
+      "View real-world applications of MS TAWAKKAL concrete kerbstones, water channels, tuff tiles, concrete pavers, and solid blocks.",
+    url: "/projects",
+    siteName: "MS TAWAKKAL",
+  },
 };
 
 const APPLICATION_GALLERY = [

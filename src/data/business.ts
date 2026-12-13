@@ -16,7 +16,11 @@ export const BUSINESS = {
 
   // Optional / Editable fields — update when official values are confirmed
   email: "", // e.g. "info@mstawakkal.com" — leave empty until confirmed
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://mstawakkal.com",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://ms-tawakkal-website.netlify.app",
+  // Verified official social media profile URLs (only add verified URLs; used for Organization sameAs)
+  socialProfiles: [] as string[],
 
   // Customer-Facing Office Location (kept strictly separate from factory)
   office: {
